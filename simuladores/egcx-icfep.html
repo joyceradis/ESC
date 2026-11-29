@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Do glicocálix à titina · Laboratório ESC</title>
+<script src="../assets/js/access-gate.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#34252b;background:#fbf7f4;font:1rem/1.55 "Instrument Sans",system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(1rem,4vw,3.5rem)}
+a{color:#762143;text-underline-offset:.2em}
+header{border-bottom:1px solid #c9b4bb;padding:1.5rem 0 1rem}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.12;font-weight:500}
+h1{font-size:clamp(2.5rem,6vw,4.8rem);margin:.25rem 0;color:#621631}
+h2{font-size:1.75rem;margin:0 0 1rem} h3{font-size:1.23rem;margin:.3rem 0}
+p{max-width:77ch} button,select{font:inherit;color:#4a2233;background:white;border:1px solid #af969e;border-radius:.35rem;padding:.45rem .65rem;max-width:100%}
+:focus-visible{outline:3px solid #185f67;outline-offset:3px} input{accent-color:#792444}
+section,details{margin:1.5rem 0} .controls,figure,details{background:#fffdfb;border:1px solid #d9cbd0;border-radius:.65rem;padding:1rem}
+.controls header{border:0;padding:0} .toolbar{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+#ranges,.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#ranges{margin:1.2rem 0 .25rem} #ranges>div{display:grid;grid-template-columns:1fr auto;align-content:end;gap:.3rem}
+output,td{font-variant-numeric:tabular-nums} output{color:#752044} input[type=range]{grid-column:1/-1;width:100%;margin:0;min-height:28px}
+figure{margin:0;min-width:0} figure svg{width:100%;height:auto;display:block} .grid{stroke:#e7dce0} svg text{font:12px system-ui;fill:#584c51} figcaption{font-size:.85rem;color:#62535a}
+.scroll{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:.92rem} th,td{padding:.5rem;text-align:right;border-bottom:1px solid #dfd4d7} th:first-child{text-align:left} thead th{color:#66213c} .key{width:1.7rem;vertical-align:middle;margin-right:.4rem}
+summary{cursor:pointer;font-weight:650} code{white-space:normal} footer{margin:1rem 0}
+@media(max-width:760px){.charts{grid-template-columns:1fr}#ranges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){#ranges{grid-template-columns:1fr}th,td{padding:.4rem}}
+</style>
+</head>
+<body>
+<main data-entry-title="Do glicocálix à titina" data-entry-description="Você está no simulador de ICFEp do Laboratório virtual cardiovascular. Entre para comparar controle, degradação do glicocálix, ODQ e resgate de PKG.">
+<nav aria-label="Localização"><a href="../index.html">Atlas ESC</a> / <a href="../laboratorio.html">Laboratório virtual</a> / <span aria-current="page">Do glicocálix à titina</span></nav>
+<header><h1>Do glicocálix à titina</h1>
+<p>Como a perda de NO• e o resgate de PKG alteram a tensão passiva prevista? Compare quatro cenários da hipótese microvascular na ICFEp ao longo de 15 unidades de tempo.</p></header>
+<noscript>Ative JavaScript para calcular as trajetórias.</noscript>
+<section class="controls" aria-labelledby="params"><h2 id="params">Condições da simulação</h2>
+<div class="toolbar"><label for="scenario">Editar cenário</label><select id="scenario"></select>
+<button type="button" id="reset">Restaurar este cenário</button></div>
+<div id="ranges"></div></section>
+<section aria-labelledby="results"><h2 id="results">Trajetórias</h2>
+<p>A linha mais espessa acompanha o cenário selecionado. No modelo, o ODQ e o resgate atuam a jusante do NO•, por isso as curvas de NO• dos respectivos pares se sobrepõem nas condições iniciais de cada cenário predefinido.</p>
+<div class="charts">
+<figure><h3>NO• disponível</h3><svg id="chart-0" viewBox="0 0 302 172" role="img" aria-label="NO• disponível ao longo do tempo nos quatro cenários"></svg><figcaption>Tempo (u.a.) · amplitude (u.a.)</figcaption></figure>
+<figure><h3>Atividade de PKG</h3><svg id="chart-1" viewBox="0 0 302 172" role="img" aria-label="Atividade de PKG ao longo do tempo nos quatro cenários"></svg><figcaption>Tempo (u.a.) · amplitude (u.a.)</figcaption></figure>
+<figure><h3>Índice de tensão passiva</h3><svg id="chart-2" viewBox="0 0 302 172" role="img" aria-label="Índice de tensão passiva ao longo do tempo nos quatro cenários"></svg><figcaption>Tempo (u.a.) · amplitude (u.a.)</figcaption></figure>
+</div></section>
+<section><h2>Valores em t = 15</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparação final e legenda das curvas"><table>
+<thead><tr><th scope="col">Cenário</th><th>NO•</th><th>O₂•⁻</th><th>cGMP</th><th>PKG</th><th>Titina-P¹</th><th>Tensão</th></tr></thead>
+<tbody id="endpoints"></tbody></table></div><small>¹ Fração fosforilada (0–1). As demais saídas estão em unidades arbitrárias.</small></section>
+<details><summary>Equações e interpretação</summary>
+<p>As cinco variáveis são NO• (N), superóxido (S), cGMP (G), atividade de PKG (K) e fração de titina fosforilada (P). O integrador Runge–Kutta de quarta ordem usa passo 0,025 e estado inicial (0,2 / 0,1 / 0,2 / 0,2 / 0,5).</p>
+<p>Com cisalhamento relativo F (1 equivale a 15 dyn/cm² por convenção), integridade E e estresse R, as fontes normalizadas são A = F·E·(1 − 0,5R) e B = 0,4F·(1 − E) + 0,8R.</p>
+<ul><li>dN/dt = 1,8A − 2,5NS − 0,8N</li><li>dS/dt = 1,2B − 2,5NS − 0,9S</li><li>dG/dt = 1,6(1 − ODQ)N + 0,5CNP − 0,7G</li><li>dK/dt = 1,2G + resgate − 0,6K</li><li>dP/dt = 1,5K(1 − P) − 0,4P</li></ul>
+<p>O termo 2,5NS representa o consumo conjunto de NO• e superóxido. O índice de tensão é calculado como 1 + 1,8(1 − P) + 0,6S. O termo oxidativo resume uma hipótese mecânica e as taxas são ilustrativas. A escala temporal e a força passiva precisariam de calibração experimental.</p>
+<p>No cenário ODQ, o bloqueio de 95% preserva 5% da entrada via sGC. O cGMP residual inclui também a entrada por CNP. Para examinar essa contribuição no modelo, mantenha os demais controles fixos e varie o CNP. A degradação predefinida também aumenta o estresse oxidativo. Varie apenas a integridade para explorar seu efeito isolado.</p></details>
+<footer><a href="simulador_egcx_icfep.py" download>Baixar simulador em Python</a></footer>
+</main>
+<script id="ode-model">
+const scenarios = [
+  { name: "Controle íntegro", color: "#792444", dash: "", values: [1, 1, .1, 0, .2, 0] },
+  { name: "Degradação + inflamação", color: "#aa5017", dash: "7 3", values: [1, .2, .75, 0, .2, 0] },
+  { name: "Controle + ODQ", color: "#395797", dash: "2 3", values: [1, 1, .1, .95, .2, 0] },
+  { name: "Degradação + resgate", color: "#07776b", dash: "9 3 2 3", values: [1, .2, .75, 0, .2, .7] }
+];
+
+function derivative([no, superoxide, cgmp, pkg, titin], [shear, egcx, stress, odq, cnp, rescue]) {
+  const coupled = shear * egcx * (1 - .5 * stress);
+  const uncoupled = .4 * shear * (1 - egcx) + .8 * stress;
+  const scavenging = 2.5 * no * superoxide;
+  return [
+    1.8 * coupled - scavenging - .8 * no,
+    1.2 * uncoupled - scavenging - .9 * superoxide,
+    1.6 * (1 - odq) * no + .5 * cnp - .7 * cgmp,
+    1.2 * cgmp + rescue - .6 * pkg,
+    1.5 * pkg * (1 - titin) - .4 * titin
+  ];
+}
+
+function advance(state, slope, step) {
+  return state.map((v, i) => v + step * slope[i]);
+}
+
+function simulate(params, steps = 600) {
+  const dt = 15 / steps;
+  const states = [[.2, .1, .2, .2, .5]];
+  for (let i = 0; i < steps; i++) {
+    const state = states[i];
+    const a = derivative(state, params);
+    const b = derivative(advance(state, a, dt / 2), params);
+    const c = derivative(advance(state, b, dt / 2), params);
+    const d = derivative(advance(state, c, dt), params);
+    states.push(state.map((v, j) => v + dt * (a[j] + 2*b[j] + 2*c[j] + d[j]) / 6));
+  }
+  return states;
+}
+
+function passiveTension(state) {
+  return 1 + 1.8 * (1 - state[4]) + .6 * state[1];
+}
+</script>
+<script>
+const controls = [
+  ["Cisalhamento relativo", 1.5], ["Integridade do eGCX", 1],
+  ["Estresse oxidativo", 1], ["Bloqueio da sGC por ODQ", 1],
+  ["Estímulo por CNP", 1], ["Resgate direto de PKG", 1]
+];
+const byId = id => document.getElementById(id);
+const number = value => value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+const values = scenarios.map(s => [...s.values]);
+const curves = values.map(p => simulate(p));
+const select = byId("scenario");
+const metrics = [
+  ["NO• disponível", state => state[0]],
+  ["Atividade de PKG", state => state[3]],
+  ["Índice de tensão passiva", passiveTension]
+];
+
+function plot(chart, read) {
+  const lines = curves.map(states => states.map(read));
+  const peak = Math.max(...lines.map(line => Math.max(...line)));
+  const top = Math.max(1, Math.ceil(peak));
+  const x = t => 40 + 246 * t / 15;
+  const y = v => 144 - 123 * v / top;
+  let svg = "";
+  for (const tick of [0, top / 2, top]) {
+    svg += `<path class="grid" d="M40 ${y(tick)}h246"/><text x="34" y="${y(tick)+4}" text-anchor="end">${number(tick)}</text>`;
+  }
+  for (const t of [0, 5, 10, 15]) {
+    svg += `<text x="${x(t)}" y="162" text-anchor="middle">${t}</text>`;
+  }
+  // A curva selecionada fica por cima quando duas trajetórias coincidem.
+  const current = Number(select.value);
+  const order = scenarios.map((_, i) => i).filter(i => i !== current).concat(current);
+  for (const i of order) {
+    const line = lines[i];
+    const path = line.map((v, j) => (j ? "L" : "M") +
+      x(15*j/(line.length-1)).toFixed(2) + " " + y(v).toFixed(2)).join(" ");
+    const s = scenarios[i];
+    svg += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="${i === current ? 3 : 1.7}" stroke-dasharray="${s.dash || "none"}"/>`;
+  }
+  chart.innerHTML = svg;
+}
+
+function refresh() {
+  const current = Number(select.value);
+  curves[current] = simulate(values[current]);
+  metrics.forEach(([, read], i) => plot(byId("chart-" + i), read));
+  byId("endpoints").innerHTML = curves.map((curve, i) => {
+    const last = curve[curve.length - 1];
+    const s = scenarios[i];
+    const changed = values[i].some((v, j) => v !== s.values[j]);
+    const key = `<svg class="key" viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h30" stroke="${s.color}" stroke-width="3" stroke-dasharray="${s.dash || "none"}"/></svg>`;
+    return `<tr><th scope="row">${key}${s.name}${changed ? " (ajustado)" : ""}</th>` +
+      [...last, passiveTension(last)].map(v => "<td>" + number(v) + "</td>").join("") + "</tr>";
+  }).join("");
+}
+
+function sync() {
+  values[Number(select.value)].forEach((v, j) => {
+    byId("p" + j).value = v;
+    byId("v" + j).value = number(v);
+  });
+  refresh();
+}
+
+scenarios.forEach((s, i) => select.add(new Option(s.name, i)));
+controls.forEach(([label, max], j) => {
+  const div = document.createElement("div");
+  div.innerHTML = `<label for="p${j}">${label}</label><output id="v${j}" for="p${j}"></output><input id="p${j}" type="range" min="0" max="${max}" step="0.01">`;
+  byId("ranges").append(div);
+  byId("p" + j).addEventListener("input", event => {
+    const v = event.target.valueAsNumber;
+    values[Number(select.value)][j] = v;
+    byId("v" + j).value = number(v);
+    refresh();
+  });
+});
+select.addEventListener("change", sync);
+byId("reset").addEventListener("click", () => {
+  const i = Number(select.value);
+  values[i] = [...scenarios[i].values];
+  sync();
+});
+sync();
+</script>
+</body>
+</html>

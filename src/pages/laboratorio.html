@@ -1,10 +1,10 @@
 
-<div class="topbar"><span class="version"><i class="dot"></i> ESC 2027 · exploração científica</span><a href="hipoteses.html">Rever as hipóteses →</a></div>
-<header class="lab-hero">
-  <div class="lab-hero-copy"><div class="lab-eyebrow">Laboratório interativo / Edição de estudo</div>
-    <h1>Entre no fluxo.<br><em>Faça perguntas à matéria.</em></h1>
-    <p>Uma bancada visual para explorar as ideias que surgiram no seu rascunho: a matriz hidratada, as “antenas”, a gravidade, a osmose, a passagem de moléculas e a mecânica cardiovascular. Mude um parâmetro e observe o que a <strong>equação idealizada</strong> prevê.</p>
-    <div class="lab-hero-links"><a href="#lab-cadeia">Mapa da sua pergunta <span aria-hidden="true">↓</span></a><a href="#lab-fisica">Explorar física <span aria-hidden="true">↓</span></a><a href="#lab-quimica">Explorar química <span aria-hidden="true">↓</span></a><a href="#lab-questoes">Voltar às perguntas <span aria-hidden="true">↓</span></a></div>
+<div class="topbar"><span class="version"><i class="dot"></i> <a href="index.html">Atlas ESC</a> / <span aria-current="page">Laboratório virtual</span></span><a href="hipoteses.html">Rever as hipóteses →</a></div>
+<header class="lab-hero" data-entry-title="Laboratório virtual cardiovascular" data-entry-description="Você está na seleção de bancadas do Atlas ESC. Entre para explorar glicocálix e titina, barreira energética, fluxo ou transporte.">
+  <div class="lab-hero-copy"><div class="lab-eyebrow">Atlas ESC · Bancadas de pesquisa</div>
+    <h1>Laboratório virtual<br><em>cardiovascular.</em></h1>
+    <p>Escolha uma bancada. Você pode comparar trajetórias simuladas, calcular o efeito de uma barreira energética ou consultar o que os estudos mediram no endotélio e no cardiomiócito.</p>
+    <nav class="lab-hero-links" aria-label="Escolher bancada"><a href="simuladores/egcx-icfep.html">Do glicocálix à titina <span aria-hidden="true">↗</span></a><a href="#lab-eyring">Barreira energética · Eyring <span aria-hidden="true">↓</span></a><a href="#lab-fisica">Fluxo e gravidade <span aria-hidden="true">↓</span></a><a href="#lab-quimica">Osmose e difusão <span aria-hidden="true">↓</span></a><a href="#lab-bancada">Depleção do glicocálix <span aria-hidden="true">↓</span></a><a href="#lab-tensao">PKG em biópsias <span aria-hidden="true">↓</span></a><a href="#lab-cadeia">Mapa da hipótese <span aria-hidden="true">↓</span></a><a href="#lab-questoes">Perguntas de pesquisa <span aria-hidden="true">↓</span></a></nav>
   </div>
   <svg class="lab-hero-art" viewBox="0 0 420 350" role="img" aria-labelledby="lab-hero-title">
     <title id="lab-hero-title">Ilustração conceitual da superfície endotelial com matriz hidratada, estruturas ancoradas e fluxo do sangue</title>
@@ -194,6 +194,19 @@
       <p>Uma mesma altura aparente de matriz pode ocultar diferentes propriedades físicas. A resposta biológica depende também de âncoras, cargas, sensores e remodelamento.</p>
     </div>
   </article>
+</section>
+
+<section class="lab-chapter" id="lab-eyring" aria-labelledby="lab-eyring-title">
+  <div class="lab-section-heading"><span>Cinética molecular</span><h2 id="lab-eyring-title">Quanto uma barreira energética muda a velocidade?</h2>
+    <p>Compare duas etapas elementares hipotéticas à mesma temperatura (37 °C), com o mesmo fator de transmissão. Ajuste a diferença entre suas energias livres de ativação e observe a razão entre as constantes de velocidade.</p></div>
+  <article class="lab-panel"><div class="lab-info">
+    <div class="lab-formula">k₂/k₁ = exp[−(ΔG‡₂ − ΔG‡₁)/(RT)]</div>
+    <div class="lab-controls"><label for="lab-barreira">Diferença de barreira (ΔG‡₂ − ΔG‡₁) <output for="lab-barreira" id="lab-barreira-label">0 kJ/mol</output></label>
+      <input id="lab-barreira" type="range" min="-8" max="8" step="0.25" value="0"></div>
+    <div class="lab-live"><div><small>Constante da etapa 2 / etapa 1</small><strong><output id="lab-razao" for="lab-barreira">1 ×</output></strong></div></div>
+    <p class="lab-copy">O controle fornece a barreira à equação clássica de Eyring. Uma conexão possível com a química quântica seria calcular energias eletrônicas do sítio heme da eNOS e combiná-las com amostragem do ambiente e correções térmicas para estimar ΔG‡. Aqui a barreira é hipotética. As taxas do simulador de titina continuam em unidades arbitrárias.</p>
+    <p class="lab-footnote"><a href="https://goldbook.iupac.org/terms/view/G02631">Energia livre de ativação · IUPAC Gold Book ↗</a></p>
+  </div></article>
 </section>
 
 <section class="lab-chapter" id="lab-quimica" aria-labelledby="lab-quimica-title">
