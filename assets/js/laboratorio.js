@@ -12,6 +12,11 @@
     }).format(n);
     const write = (id, text) => { const e = byId(id); if (e) e.textContent = text; };
     function render() {
+      const deltaKJ = number('lab-barreira');
+      const ratio = Math.exp(-deltaKJ * 1000 / (8.314462618 * 310.15));
+      write('lab-barreira-label', fmt(deltaKJ) + ' kJ/mol');
+      write('lab-razao', fmt(ratio, 3) + ' ×');
+
       const viscosity = number('lab-mu'), gradient = number('lab-gradient');
       const shear = M.shear(viscosity, gradient);
       const acceleration = number('lab-g');

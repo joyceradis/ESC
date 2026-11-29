@@ -136,6 +136,11 @@
       '<div class="esc-foot">Atelier científico · Joyce Radis<br>Entrada pessoal de conveniência.</div>',
       '</div>'
     ].join('');
+    var destination = document.querySelector('[data-entry-title]');
+    if (destination) {
+      gate.querySelector('h1').textContent = destination.dataset.entryTitle;
+      gate.querySelector('.esc-desc').textContent = destination.dataset.entryDescription;
+    }
     document.body.appendChild(gate);
     var form = document.getElementById('esc-access-form');
     var input = document.getElementById('esc-access-password');
