@@ -199,3 +199,15 @@
 .cadeia-list button small{font-size:12px;color:#73666a}
 .cadeia-list button.cadeia-celula{border-left:4px solid #1d6a64}.cadeia-list button.cadeia-tecido{border-left:4px solid #a23560}.cadeia-list button.cadeia-nada{border-left:4px dashed #ad8053}
 .cadeia-list button[aria-pressed=true]{background:#541b30;border-color:#541b30;color:#fff}.cadeia-list button[aria-pressed=true] small{color:#f0d5dd}
+
+.hf-evidence{margin:0;padding:clamp(16px,2.5vw,28px);background:#fff8f5;color:#432433;border-radius:12px;min-width:0}
+.hf-evidence figcaption small,.hf-evidence figcaption strong{display:block}
+.hf-evidence figcaption strong,.hf-cards h3{font-family:Georgia,serif;font-weight:500;font-size:1.35rem;line-height:1.18;margin:.45rem 0}
+.hf-evidence table{width:100%;border-collapse:collapse;margin:.9rem 0;font-size:.84rem}
+.hf-evidence :is(th,td){text-align:right;padding:.55rem .2rem;border-bottom:1px solid #d6bbc3;font-variant-numeric:tabular-nums}
+.hf-evidence tbody td{white-space:nowrap}.hf-evidence th:first-child{text-align:left}
+.lab-hero .hf-evidence p,.lab-hero .hf-evidence a{color:#63344a;font-size:.85rem;line-height:1.45}
+.hf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:1rem}
+.hf-cards article,.hf-more{padding:1rem 1.2rem;border:1px solid #ddcbd0;background:#fffaf7;border-radius:.7rem}
+.hf-cards p{line-height:1.55}.hf-more{display:flex;align-items:center;gap:.55rem 1.2rem;flex-wrap:wrap;margin:1.3rem 0}.hf-more a{color:#722440;text-decoration:underline}
+@media(max-width:790px){.lab-hero .hf-evidence{width:100%}}
