@@ -40,3 +40,15 @@ test('o resgate aumenta PKG e reduz parcialmente a tensão a t = 15', () => {
   assert.ok(passiveTension(control) < passiveTension(rescue));
   assert.ok(passiveTension(rescue) < passiveTension(degraded));
 });
+
+test('o estiramento acrescenta sinal por NPR-A com ODQ, sem mudar NO ou superóxido', () => {
+  const base = [1, 1, .1, 1, 0, 0, 0];
+  const stretch = [...base.slice(0, 6), 1];
+  const state = [1, 0, 0, 0, 0];
+  assert.equal(derivative(state, stretch, 0)[2], 0);
+  assert.ok(Math.abs(derivative(state, stretch, 5)[2] - .5 * (1 - Math.exp(-3))) < 1e-12);
+  const before = simulate(base).at(-1);
+  const after = simulate(stretch).at(-1);
+  assert.deepEqual(after.slice(0, 2), before.slice(0, 2));
+  assert.ok(after[2] > before[2] && after[3] > before[3]);
+});

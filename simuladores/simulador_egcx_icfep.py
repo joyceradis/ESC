@@ -9,6 +9,11 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 
+def incremento_bnp(tempo, estiramento):
+    """BNP ativo adicional sob um degrau de estiramento, em unidades arbitrárias."""
+    return -estiramento * np.expm1(-0.6 * tempo)
+
+
 def sistema_microvascular(t, y, params):
     no, superoxido, cgmp, pkg, titina_p = y
     shear = params["shear"]
@@ -16,11 +21,12 @@ def sistema_microvascular(t, y, params):
     stress = params["ros_stress"]
     acoplada = shear * egcx * (1 - 0.5 * stress)
     desacoplada = 0.4 * shear * (1 - egcx) + 0.8 * stress
+    bnp = incremento_bnp(t, params.get("stretch", 0.0))
     consumo = 2.5 * no * superoxido
     return [
         1.8 * acoplada - consumo - 0.8 * no,
         1.2 * desacoplada - consumo - 0.9 * superoxido,
-        1.6 * (1 - params["odq"]) * no + 0.5 * params["cnp"] - 0.7 * cgmp,
+        1.6 * (1 - params["odq"]) * no + 0.5 * params["cnp"] + 0.5 * bnp - 0.7 * cgmp,
         1.2 * cgmp + params["rescue_pkg"] - 0.6 * pkg,
         1.5 * pkg * (1 - titina_p) - 0.4 * titina_p,
     ]
@@ -33,6 +39,7 @@ cenarios = {
     "Degradação + inflamação": degradado,
     "Controle + ODQ": dict(controle, odq=0.95),
     "Degradação + resgate": dict(degradado, rescue_pkg=0.7),
+    "Estiramento ventricular + BNP": dict(controle, stretch=1.0),
 }
 
 
@@ -47,16 +54,17 @@ def simular(params):
 
 
 def main():
-    fig, eixos = plt.subplots(1, 3, figsize=(14, 5))
-    cores = ["#792444", "#aa5017", "#395797", "#07776b"]
-    estilos = ["-", "--", ":", "-."]
+    fig, eixos = plt.subplots(2, 2, figsize=(12, 8))
+    eixos = eixos.ravel()
+    cores = ["#792444", "#aa5017", "#395797", "#07776b", "#60408f"]
+    estilos = ["-", "--", ":", "-.", (0, (7, 3))]
     for (nome, params), cor, estilo in zip(cenarios.items(), cores, estilos):
         sol = simular(params)
         no, superoxido, _, pkg, titina_p = sol.y
         tensao = 1 + 1.8 * (1 - titina_p) + 0.6 * superoxido
-        for eixo, serie in zip(eixos, [no, pkg, tensao]):
+        for eixo, serie in zip(eixos, [no, pkg, tensao, incremento_bnp(sol.t, params.get("stretch", 0.0))]):
             eixo.plot(sol.t, serie, color=cor, linestyle=estilo, label=nome)
-    for eixo, titulo in zip(eixos, ["NO• disponível", "Atividade de PKG", "Índice de tensão passiva"]):
+    for eixo, titulo in zip(eixos, ["NO• disponível", "Atividade de PKG", "Índice de tensão passiva", "BNP acima do basal"]):
         eixo.set(title=titulo, xlabel="Tempo (u.a.)", ylabel="Amplitude (u.a.)")
         eixo.grid(alpha=0.25)
     fig.legend(*eixos[0].get_legend_handles_labels(), loc="lower center", ncol=2)

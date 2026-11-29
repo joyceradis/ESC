@@ -1,26 +1,33 @@
-
-<div class="topbar"><span class="version"><i class="dot"></i> <a href="index.html">Atlas ESC</a> / <span aria-current="page">Laboratório virtual</span></span><a href="hipoteses.html">Rever as hipóteses →</a></div>
-<header class="lab-hero" data-entry-title="Laboratório virtual cardiovascular" data-entry-description="Você está na seleção de bancadas do Atlas ESC. Entre para explorar glicocálix e titina, barreira energética, fluxo ou transporte.">
-  <div class="lab-hero-copy"><div class="lab-eyebrow">Atlas ESC · Bancadas de pesquisa</div>
-    <h1>Laboratório virtual<br><em>cardiovascular.</em></h1>
-    <p>Escolha uma bancada. Você pode comparar trajetórias simuladas, calcular o efeito de uma barreira energética ou consultar o que os estudos mediram no endotélio e no cardiomiócito.</p>
-    <nav class="lab-hero-links" aria-label="Escolher bancada"><a href="simuladores/egcx-icfep.html">Do glicocálix à titina <span aria-hidden="true">↗</span></a><a href="#lab-eyring">Barreira energética · Eyring <span aria-hidden="true">↓</span></a><a href="#lab-fisica">Fluxo e gravidade <span aria-hidden="true">↓</span></a><a href="#lab-quimica">Osmose e difusão <span aria-hidden="true">↓</span></a><a href="#lab-bancada">Depleção do glicocálix <span aria-hidden="true">↓</span></a><a href="#lab-tensao">PKG em biópsias <span aria-hidden="true">↓</span></a><a href="#lab-cadeia">Mapa da hipótese <span aria-hidden="true">↓</span></a><a href="#lab-questoes">Perguntas de pesquisa <span aria-hidden="true">↓</span></a></nav>
+<div class="topbar"><span class="version"><a href="index.html">Atlas ESC</a> / Laboratório cardiovascular</span><a href="retomar.html">De onde parei →</a></div>
+<header class="lab-hero" data-entry-title="Laboratório cardiovascular · ICFEp" data-entry-description="Entre para estudar a dispneia de esforço, a liberação de BNP e a relação entre pressão de enchimento, endotélio e titina.">
+  <div class="lab-hero-copy"><div class="lab-eyebrow">Cardiologia · Insuficiência cardíaca</div>
+    <h1>Dispneia de esforço<br><em>com FE preservada.</em></h1>
+    <p>Quando a pressão de enchimento sobe, o que faz o cardiomiócito liberar BNP? E por que alguns pacientes com ICFEp ainda têm NT-proBNP baixo?</p>
+    <nav class="lab-hero-links" aria-label="Percurso clínico"><a href="#lab-bnp">Entender a liberação de BNP ↓</a><a href="simuladores/egcx-icfep.html">Testar estiramento e titina ↗</a><a href="#lab-outras">Outras bancadas ↓</a></nav>
   </div>
-  <svg class="lab-hero-art" viewBox="0 0 420 350" role="img" aria-labelledby="lab-hero-title">
-    <title id="lab-hero-title">Ilustração conceitual da superfície endotelial com matriz hidratada, estruturas ancoradas e fluxo do sangue</title>
-    <defs><linearGradient id="lab-vessel" x1="0" x2="1"><stop stop-color="#fbdde4"/><stop offset="1" stop-color="#c98397"/></linearGradient><radialGradient id="lab-blood"><stop stop-color="#ff9bac"/><stop offset="1" stop-color="#a92e52"/></radialGradient></defs>
-    <circle cx="222" cy="175" r="145" fill="none" stroke="#d48fa5" opacity=".3"/><circle cx="222" cy="175" r="117" fill="none" stroke="#d48fa5" opacity=".23"/>
-    <rect x="26" y="92" width="368" height="179" rx="85" fill="url(#lab-vessel)" opacity=".9"/><rect x="32" y="118" width="356" height="127" rx="61" fill="#712039"/>
-    <g stroke="#f7bfc9" stroke-width="2" fill="none" opacity=".65"><path d="M64 133Q110 157 162 132T260 133T350 132"/><path d="M66 229Q130 203 193 229T346 226"/></g>
-    <g class="lab-hero-glycans" stroke="#f1afc1" stroke-width="3" stroke-linecap="round" fill="none">
-      <path d="M85 123l-3 28m3-28-12 9m12-9 12 8 M125 119l-5 29m5-29-12 11m12-11 11 7 M164 121l5 26m-5-26-12 11m12-11 12 9 M204 121l-3 30m3-30-12 10m12-10 12 11 M244 121l-3 29m3-29-11 10m11-10 11 7 M284 121l-2 29m2-29-12 10m12-10 11 8 M324 121l3 25m-3-25-11 11m11-11 11 8"/>
-      <path d="M90 242l-4-27m4 27-12-13m12 13 11-10 M140 245l-2-28m2 28-11-11m11 11 13-11 M194 244l-3-29m3 29-11-11m11 11 14-11 M248 244l-2-29m2 29-10-11m10 11 12-13 M304 244l-3-29m3 29-12-10m12 10 13-12"/>
-    </g>
-    <g fill="url(#lab-blood)"><ellipse cx="121" cy="185" rx="25" ry="15" transform="rotate(-18 121 185)"/><ellipse cx="237" cy="184" rx="25" ry="15" transform="rotate(20 237 184)"/><ellipse cx="325" cy="186" rx="25" ry="15" transform="rotate(-11 325 186)"/></g>
-    <g fill="none" stroke="#ffd7df" stroke-width="2.5" stroke-linecap="round"><path d="M161 174h35m-9-8 10 8-10 8"/><path d="M277 174h19m-8-8 10 8-10 8"/></g>
-    <g font-family="system-ui" font-size="12" fill="#ffe4e9"><text x="75" y="65">fluxo sanguíneo →</text><text x="96" y="310">matriz hidratada ≠ gel homogêneo</text></g>
-  </svg>
+  <figure class="hf-evidence" id="hemodinamica"><figcaption><small>Hemodinâmica invasiva · dados humanos</small><strong>Pressão de oclusão da artéria pulmonar</strong></figcaption>
+    <table><thead><tr><th scope="col">Grupo</th><th scope="col">Repouso</th><th scope="col">Pico do esforço</th></tr></thead><tbody>
+      <tr><th scope="row">Dispneia sem ICFEp</th><td>9 ± 3</td><td>15 ± 5</td></tr>
+      <tr><th scope="row">ICFEp · NT-proBNP normal</th><td>16 ± 5</td><td><b>31 ± 6</b></td></tr>
+      <tr><th scope="row">ICFEp · NT-proBNP alto</th><td>18 ± 6</td><td>32 ± 6</td></tr>
+    </tbody></table>
+    <p>Média ± DP, mmHg. Na coorte encaminhada por dispneia, os dois grupos com ICFEp chegaram a pressões médias semelhantes no pico do esforço.</p>
+    <a href="https://doi.org/10.1093/eurheartj/ehab911">Verbrugge et al. · Eur Heart J, tabela 3 ↗</a>
+  </figure>
 </header>
+<section class="lab-chapter" id="lab-bnp" aria-labelledby="hf-bnp-title">
+  <div class="lab-section-heading"><span>Fisiologia clínica</span><h2 id="hf-bnp-title">Do estiramento ao BNP</h2></div>
+  <div class="hf-cards">
+    <article><h3>O estímulo é a carga de parede</h3><p>A sobrecarga de pressão ou volume pode aumentar o estresse parietal ventricular. O estiramento do cardiomiócito estimula a expressão de <i>NPPB</i> e a produção de proBNP. A mesma pressão intracavitária pode gerar estresse diferente conforme a geometria do ventrículo.</p></article>
+    <article><h3>Uma clivagem, dois produtos</h3><p>O processamento do proBNP gera BNP biologicamente ativo e o fragmento N-terminal, NT-proBNP. Ambos podem ser dosados. O BNP ativa NPR-A, aumenta cGMP e favorece natriurese e vasodilatação. O NT-proBNP informa sobre a resposta cardíaca à carga, sem ativar esse receptor.</p></article>
+    <article><h3>O resultado depende do contexto</h3><p>Na ICFEp, sobretudo com obesidade, pode haver NT-proBNP baixo mesmo com pressão elevada ao esforço. Na <a href="#hemodinamica">comparação hemodinâmica acima</a>, “normal” corresponde ao critério do estudo: abaixo de 125 ng/L em ritmo sinusal ou 375 ng/L em fibrilação atrial.</p></article>
+  </div>
+  <p class="lab-footnote"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12524970/">Processamento do proBNP</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11806779/">Obesidade e ICFEp</a> · <a href="https://doi.org/10.1093/eurheartj/ehab911">Critérios da coorte</a></p>
+  <div class="card accent"><h3>Por qual via o sinal chega à PKG?</h3><p>BNP atua em NPR-A/GC-A, CNP em NPR-B/GC-B e NO• na guanilato ciclase solúvel (sGC). As três vias geram cGMP, com distribuição intracelular e alvos que podem diferir. A bancada reúne essas entradas em um único compartimento didático para testar como cada intervenção altera a curva de PKG e o índice de tensão da titina.</p>
+  <p><a class="inline" href="simuladores/egcx-icfep.html">Experimentar a via BNP → NPR-A no simulador →</a> · <a href="#lab-tensao">Examinar tensão passiva em biópsias ↓</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11732264/">Fisiologia do cGMP</a></p></div>
+</section>
+<nav id="lab-outras" class="hf-more" aria-label="Outras bancadas"><strong>Outras bancadas</strong>
+<a href="#lab-bancada">Glicocálix e NO</a><a href="#lab-fisica">Fluxo e gravidade</a><a href="#lab-quimica">Osmose e difusão</a><a href="#lab-eyring">Cinética de Eyring</a><a href="#lab-cadeia">Mapa da hipótese</a><a href="#lab-estudos">Estudos do glicocálix</a><a href="#lab-questoes">Perguntas de pesquisa</a></nav>
 <p class="lab-scope"><strong>Três níveis de leitura:</strong> evidência do glicocálix endotelial em culturas identificadas; cálculos didáticos de física com parâmetros escolhidos; ilustrações conceituais sem escala. Os controles não ajustam curvas de AFM nem predizem a resposta biológica do eGCX.</p>
 <details class="lab-understand-more" id="lab-method-scope"><summary>Glicocálix endotelial: qual estrutura estamos estudando?</summary>
 <div><p><b>Glicocálix</b> é um termo geral para revestimentos celulares ricos em glicanos. Aqui, <b>eGCX</b> designa o glicocálix endotelial associado à superfície vascular: estruturas ligadas à membrana e componentes associados em um meio hidratado. “Gel” e “cabelos” são analogias de aspectos dessa interface, não dois compartimentos independentes.</p>
@@ -307,3 +314,5 @@
  </div>
  <div class="lab-last-word"><strong>O próximo passo científico não é escolher a resposta mais bonita.</strong><p>É separar a previsão calculável, a evidência existente, a hipótese concorrente e o experimento que poderia refutá-la. <a href="biblioteca.html">Voltar à biblioteca científica →</a></p></div>
 </section>
+
+<script src="assets/js/retomada-lab.js" defer></script>
