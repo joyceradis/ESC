@@ -5,7 +5,7 @@ const path = require('node:path');
 const http = require('node:http');
 const ROOT = path.resolve(__dirname, '..');
 const OUTPUT = path.join(ROOT, 'artifacts', 'responsive');
-const pages = ['index.html','retomar.html','pergunta.html','candidatura.html','protocolo.html','biblioteca.html','hipoteses.html','laboratorio.html','vocabulario.html','acervo.html'];
+const pages = ['index.html','retomar.html','decisao.html','plano.html','pergunta.html','candidatura.html','protocolo.html','biblioteca.html','hipoteses.html','laboratorio.html','mecanobiologia.html','vocabulario.html','acervo.html'];
 const devices = [
   { name: 'desktop', viewport: {width:1440,height:900}, isMobile:false, hasTouch:false },
   { name: 'mobile', viewport: {width:390,height:844}, isMobile:true, hasTouch:true, deviceScaleFactor:1 }
@@ -67,6 +67,30 @@ const server = http.createServer((req,res)=>{
           }else issues.push('Controle de hipóteses ausente');
         }
         if(pageName==='laboratorio.html'&&await page.locator('input,button,select').count()===0)issues.push('Laboratório sem controles');
+        if(pageName==='mecanobiologia.html'){
+          const linkToTab=page.locator('.nav a[href="mecanobiologia.html"]');
+          if(await linkToTab.count()!==1)issues.push('Aba Mecanobiologia não aparece uma vez no menu');
+          const controls=page.locator('[data-mb-view]');
+          if(await controls.count()!==4)issues.push('Quatro vistas de mecanobiologia ausentes');
+          if(await controls.first().isVisible()){
+            try{
+              await page.locator('[data-mb-view="safra"]').click();
+              await page.locator('#mb-study-filter').selectOption('HDT');
+              if(!(await page.locator('#mb-study-detail').textContent()).includes('head-down tilt'))issues.push('Filtro de estudos não atualiza');
+              await page.locator('[data-mb-view="sensores"]').click();
+              await page.locator('[data-mb-shape="flat"]').click();
+              if(!(await page.locator('#mb-piezo-caption').textContent()).includes('achatado'))issues.push('Figura não atualiza');
+              await page.locator('[data-mb-view="bancada"]').click();
+              const before=await page.locator('#mb-no').textContent();
+              await page.locator('#mb-shear').fill('0.1');
+              if(await page.locator('#mb-no').textContent()===before)issues.push('Parâmetro da bancada não atualiza');
+              await page.locator('#mb-reset').click();
+              if(await page.locator('#mb-no').textContent()!==before)issues.push('Restauração da bancada incorreta');
+              await page.locator('[data-mb-view="sintese"]').click();
+            }catch(e){issues.push('Interação de mecanobiologia: '+e.message);}
+          }else issues.push('Nova aba não pôde ser testada visualmente');
+        }
+
 
         if(response.status()!==200)issues.push('HTTP '+response.status());
         if(!metrics.title.trim())issues.push('Sem título');

@@ -1,0 +1,68 @@
+<div class="topbar"><span class="version"><a href="index.html">Atlas ESC</a> / Mecanobiologia</span><a href="laboratorio.html">Laboratório interativo →</a></div>
+<div class="mb-page" id="mb-page">
+  <header class="mb-hero">
+    <div><p class="mb-eyebrow">Mecanobiologia cardiovascular &amp; fenotipagem</p>
+    <h1>Da força física<br><em>ao fenótipo.</em></h1>
+    <p>Explore como o fluxo é percebido pelo endotélio, como a mecânica celular é estudada e como diferentes tecnologias descrevem o coração e os vasos em múltiplas escalas.</p></div>
+    <div class="mb-hero-aside"><strong>Uma escala não explica todas as outras.</strong><p>Estudos publicados, resumos de congresso e cálculos ilustrativos ficam separados. A plataforma não produz dados experimentais nem redefine a candidatura.</p></div>
+  </header>
+  <nav class="mb-nav" aria-label="Vistas de mecanobiologia">
+    <button type="button" data-mb-view="sintese" aria-pressed="true" aria-controls="mb-sintese">Síntese</button>
+    <button type="button" data-mb-view="safra" aria-pressed="false" aria-controls="mb-safra">Safra 2026</button>
+    <button type="button" data-mb-view="sensores" aria-pressed="false" aria-controls="mb-sensores">Mecanossensores</button>
+    <button type="button" data-mb-view="bancada" aria-pressed="false" aria-controls="mb-bancada">Bancada matemática</button>
+  </nav>
+  <section id="mb-sintese" class="mb-view" aria-labelledby="mb-sintese-title">
+    <div class="mb-heading"><h2 id="mb-sintese-title">Três níveis de evidência</h2><p>Selecione um nível para examinar o modelo, a medida real e o limite de interpretação.</p></div>
+    <div class="mb-synthesis">
+      <div id="mb-levels" class="mb-stack" role="group" aria-label="Níveis da evidência"></div>
+      <article class="mb-card" id="mb-level-detail" aria-live="polite"></article>
+    </div>
+    <article class="mb-card mb-note"><h3>A fronteira entre compartimentos</h3><p>Uma associação clínica, uma medida de força molecular e um experimento em endotélio não demonstram, por si só, uma cadeia causal completa. Para estudar os sistemas existentes, acesse também a <a href="biblioteca.html">Biblioteca</a> e as <a href="laboratorio.html">bancadas do Atlas</a>.</p></article>
+  </section>
+  <section id="mb-safra" class="mb-view" aria-labelledby="mb-safra-title" hidden>
+    <div class="mb-heading"><h2 id="mb-safra-title">Seis escalas · dezembro de 2026</h2><p>Resumos do <i>European Heart Journal – Digital Health</i>, 7 (Suppl 2), publicados em 16/12/2026. Resultados preliminares; não equivalem a validação clínica definitiva.</p></div>
+    <div class="mb-toolbar"><label for="mb-study-filter">Filtrar por modalidade</label><select id="mb-study-filter"><option value="all">Todas as modalidades</option><option value="RM">Ressonância magnética</option><option value="US">Ultrassom e proteômica</option><option value="HDT">Sensores e descarga</option></select></div>
+    <div class="mb-synthesis">
+      <div id="mb-study-list" class="mb-stack" role="group" aria-label="Estudos"></div>
+      <article class="mb-card" id="mb-study-detail" aria-live="polite"></article>
+    </div>
+    <div class="mb-player mb-card">
+      <div><h3>Áudio-aula</h3><p>Escute a síntese do estudo selecionado ou acompanhe o roteiro abaixo.</p></div>
+      <div class="mb-player-controls"><button id="mb-speak" type="button">Ouvir resumo</button><button id="mb-stop" type="button" disabled>Parar</button><label for="mb-rate">Velocidade</label><select id="mb-rate"><option value="1">1×</option><option value="1.2">1,2×</option><option value="1.4">1,4×</option></select></div>
+      <p id="mb-narration" class="mb-script"></p><p id="mb-audio-status" role="status" class="mb-small"></p>
+    </div>
+  </section>
+  <section id="mb-sensores" class="mb-view" aria-labelledby="mb-sensores-title" hidden>
+    <div class="mb-heading"><h2 id="mb-sensores-title">Da bicamada ao sinal celular</h2><p>Propriedades de PIEZO1 e PIEZO2 dependem do modelo e da forma de aplicação da força. Alterar o estímulo não é o mesmo que alterar o sensor.</p></div>
+    <div class="mb-synthesis mb-sensor-grid">
+      <article class="mb-card"><h3>PIEZO1 · curvatura e tensão</h3><div class="mb-sensor-controls"><button type="button" data-mb-shape="curved" aria-pressed="true">Curvo</button><button type="button" data-mb-shape="flat" aria-pressed="false">Achatado</button></div>
+      <svg id="mb-piezo-figure" viewBox="0 0 360 200" role="img" aria-labelledby="mb-piezo-caption"></svg>
+      <p id="mb-piezo-caption" class="mb-small" aria-live="polite"></p>
+      <p>Desenho original, conceitual, sem escala. Área projetada e tensão lateral da membrana são grandezas diferentes da tensão de cisalhamento do sangue.</p>
+      <a class="mb-source" href="https://doi.org/10.1038/s41586-022-04574-8" target="_blank" rel="noopener noreferrer">Yang et al., Nature (2022) ↗</a></article>
+      <article class="mb-card"><h3>PIEZO1 &amp; PIEZO2</h3><dl class="mb-compare"><dt>PIEZO1</dt><dd>Flexibilidade das pás, resposta à tensão lateral da bicamada e sensibilidade à curvatura em modelos experimentais.</dd><dt>PIEZO2</dt><dd>No contexto estudado por Mulhall et al., preferência por indentação com contribuição da ligação FLNB–actina e maior rigidez aparente das pás.</dd><dt>Limite</dt><dd>Esses resultados estruturais não estabelecem uma transmissão causal de força a partir de heparan sulfato no endotélio coronariano.</dd></dl>
+      <a class="mb-source" href="https://doi.org/10.1038/s41586-026-10182-7" target="_blank" rel="noopener noreferrer">Mulhall et al., Nature (2026) ↗</a>
+      <a class="mb-source" href="https://doi.org/10.1038/s41586-026-11079-1" target="_blank" rel="noopener noreferrer">Correção editorial (2026) ↗</a></article>
+    </div>
+    <div class="mb-heading"><h2>Referências estruturais e mecanísticas</h2><p>Selecione o assunto para encontrar as fontes originais.</p></div>
+    <div class="mb-toolbar"><label for="mb-source-filter">Assunto</label><select id="mb-source-filter"><option value="all">Todas as fontes</option><option value="structure">Estrutura e biofísica</option><option value="endo">Endotélio e sinalização</option><option value="clinical">Clínica, descarga e fundamentos</option></select></div>
+    <div id="mb-source-list" class="mb-source-list"></div>
+  </section>
+  <section id="mb-bancada" class="mb-view" aria-labelledby="mb-bancada-title" hidden>
+    <div class="mb-heading"><h2 id="mb-bancada-title">Experimente a dinâmica de um sistema</h2><p>Integração RK4 de um modelo didático de duas variáveis normalizadas, sem parâmetros ajustados a dados. Tempo e amplitudes em unidades arbitrárias. Não é uma previsão fisiológica nem um protocolo de pesquisa.</p></div>
+    <div class="mb-synthesis mb-model-grid">
+      <article class="mb-card mb-controls"><h3>Parâmetros do modelo</h3>
+        <label for="mb-shear">Estímulo mecânico relativo <output id="mb-shear-val">0,75</output></label><input id="mb-shear" type="range" min="0" max="1" step=".05" value=".75">
+        <label for="mb-surface">Resposta de superfície relativa <output id="mb-surface-val">0,90</output></label><input id="mb-surface" type="range" min="0" max="1" step=".05" value=".9">
+        <label for="mb-redox">Perturbação oxidativa relativa <output id="mb-redox-val">0,10</output></label><input id="mb-redox" type="range" min="0" max="1" step=".05" value=".1">
+        <button type="button" id="mb-reset">Restaurar exemplo</button><button type="button" id="mb-export">Exportar CSV ilustrativo</button>
+      </article>
+      <article class="mb-card"><h3>Trajetórias normalizadas</h3><div class="mb-chart-legend"><span>NO (índice)</span><span>NF-κB (índice)</span></div><svg id="mb-rk-chart" viewBox="0 0 480 260" role="img" aria-label="Trajetórias normalizadas calculadas de NO e NF-kappa B"></svg>
+      <div class="mb-metrics"><div><small>NO · final</small><strong id="mb-no">—</strong></div><div><small>NF-κB · final</small><strong id="mb-nf">—</strong></div></div>
+      <p class="mb-small">As relações são impostas pelo modelo. Uma curva não comprova causalidade nem magnitude, cinética ou resposta em células humanas.</p></article>
+    </div>
+    <details class="mb-card mb-equations"><summary>Equações, parâmetros e limites</summary><p><code>dN/dt = a(1−N) − (0,12 + 0,25R)N</code><br><code>a = 0,32S(0,2 + 0,8G)/(1 + R)</code><br><code>dF/dt = b(1−F) − (0,12 + 0,25N)F</code><br><code>b = 0,18(0,2 + R + 0,6(1−G))</code></p><p>S, G, R ∈ [0,1]. N e F são índices, não concentrações ou proporções experimentais. Condições iniciais (0,45; 0,32), passo 0,25, horizonte 60 unidades arbitrárias. Sem teto ou clipping no integrador. Não há acoplamento endotelial–miocárdico implícito.</p></details>
+    <details class="mb-card mb-equations"><summary>Fundamentos físicos e outras bancadas</summary><p>Uma camada porosa pode ser modelada pela equação de Brinkman, combinando viscosidade e permeabilidade. A tensão tangencial do fluido (Pa), a tensão lateral da membrana (N/m) e a rigidez de indentação são grandezas distintas. A revisão de Starling distingue a pressão oncótica plasmática da subglicocálix.</p><p><a class="mb-source" href="https://doi.org/10.1093/cvr/cvq062" target="_blank" rel="noopener noreferrer">Levick &amp; Michel (2010) ↗</a> <a class="mb-source" href="laboratorio.html">Ver bancadas físicas do Atlas →</a></p></details>
+  </section>
+</div>
