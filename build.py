@@ -27,6 +27,7 @@ PAGES = [
     ("biblioteca", "Biblioteca", "Biblioteca", "Leituras"),
     ("hipoteses", "Linhas de investigação", "Linhas de investigação", "Hipóteses"),
     ("laboratorio", "Laboratório interativo", "Laboratório interativo", "Laboratório"),
+    ("mecanobiologia", "Mecanobiologia multiescala", "Mecanobiologia", "Mecanobio"),
     ("vocabulario", "Vocabulário", "Vocabulário", "Termos"),
     ("acervo", "Acervo e autoria", "Acervo e autoria", "Acervo"),
 ]
@@ -122,6 +123,11 @@ def main() -> None:
                 '<script src="assets/js/tensao.js" defer></script>\n'
                 '<script src="assets/js/cadeia.js" defer></script>'
                 if slug == "laboratorio" else ""
+            ) + (
+                '<link rel="stylesheet" href="assets/css/mecanobiologia.css" />\n'
+                '<script src="assets/js/mecanobiologia-model.js" defer></script>\n'
+                '<script src="assets/js/mecanobiologia.js" defer></script>\n'
+                if slug == "mecanobiologia" else ""
             ))
             .replace("{{body}}", body.strip())
             .replace("{{pager}}", "" if slug == "index" else pager(i))
